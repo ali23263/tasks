@@ -61,12 +61,12 @@ try {
             => (new App\Controllers\CartController($db))->index(),
         $uri === '/cart' && $method === 'POST'
             => (new App\Controllers\CartController($db))->add(),
+        $uri === '/cart/sync' && $method === 'POST'
+            => (new App\Controllers\CartController($db))->sync(),
         str_starts_with($uri, '/cart/') && $method === 'PUT'
             => (new App\Controllers\CartController($db))->update((int)$segments[1]),
         str_starts_with($uri, '/cart/') && $method === 'DELETE'
             => (new App\Controllers\CartController($db))->remove((int)$segments[1]),
-        $uri === '/cart/sync' && $method === 'POST'
-            => (new App\Controllers\CartController($db))->sync(),
 
         // Orders
         $uri === '/orders' && $method === 'GET'
